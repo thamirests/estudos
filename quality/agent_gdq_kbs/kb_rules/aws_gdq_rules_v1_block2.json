@@ -1,0 +1,56 @@
+{
+  "knowledge_object": {
+    "id": "aws_gdq_rules_v1_block2",
+    "version": "1.0.0",
+    "domain": "data_quality",
+    "source": "aws_glue",
+    "last_updated": "2025-09-28",
+    "rules": [
+      {
+        "rule_id": "GDQ_REGEX_EMAIL_01",
+        "name": "Formato de e-mail válido",
+        "description": "Valida se os valores seguem o padrão de e-mail.",
+        "gdq_expression": "MATCHES_REGEX(column_name, '^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+$')",
+        "example": { "table": "usuarios", "column": "email" },
+        "severity": "high",
+        "tags": ["formato", "regex", "email"]
+      },
+      {
+        "rule_id": "GDQ_REGEX_CPF_01",
+        "name": "Formato de CPF válido",
+        "description": "Valida se os valores seguem o padrão de CPF brasileiro (###.###.###-##).",
+        "gdq_expression": "MATCHES_REGEX(column_name, '^[0-9]{3}\\.[0-9]{3}\\.[0-9]{3}-[0-9]{2}$')",
+        "example": { "table": "clientes", "column": "cpf" },
+        "severity": "high",
+        "tags": ["formato", "regex", "cpf"]
+      },
+      {
+        "rule_id": "GDQ_REGEX_CNPJ_01",
+        "name": "Formato de CNPJ válido",
+        "description": "Valida se os valores seguem o padrão de CNPJ brasileiro (##.###.###/####-##).",
+        "gdq_expression": "MATCHES_REGEX(column_name, '^[0-9]{2}\\.[0-9]{3}\\.[0-9]{3}/[0-9]{4}-[0-9]{2}$')",
+        "example": { "table": "empresas", "column": "cnpj" },
+        "severity": "high",
+        "tags": ["formato", "regex", "cnpj"]
+      },
+      {
+        "rule_id": "GDQ_DATE_FORMAT_01",
+        "name": "Formato de data padrão ISO",
+        "description": "Valida se os valores seguem o formato de data ISO 8601 (YYYY-MM-DD).",
+        "gdq_expression": "MATCHES_DATE_FORMAT(column_name, 'yyyy-MM-dd')",
+        "example": { "table": "contratos", "column": "data_inicio" },
+        "severity": "medium",
+        "tags": ["formato", "data", "iso"]
+      },
+      {
+        "rule_id": "GDQ_PHONE_FORMAT_01",
+        "name": "Formato de telefone brasileiro",
+        "description": "Valida se os números seguem o padrão de telefone brasileiro (+55 (DD) 9XXXX-XXXX).",
+        "gdq_expression": "MATCHES_REGEX(column_name, '^\\+55\\s\\([1-9]{2}\\)\\s9[0-9]{4}-[0-9]{4}$')",
+        "example": { "table": "usuarios", "column": "telefone" },
+        "severity": "low",
+        "tags": ["formato", "regex", "telefone"]
+      }
+    ]
+  }
+}

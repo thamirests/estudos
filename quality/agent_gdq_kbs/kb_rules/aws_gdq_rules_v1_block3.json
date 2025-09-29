@@ -1,0 +1,56 @@
+{
+  "knowledge_object": {
+    "id": "aws_gdq_rules_v1_block3",
+    "version": "1.0.0",
+    "domain": "data_quality",
+    "source": "aws_glue",
+    "last_updated": "2025-09-28",
+    "rules": [
+      {
+        "rule_id": "GDQ_RANGE_NUMERIC_01",
+        "name": "Valores dentro de faixa numérica",
+        "description": "Valida se os valores estão dentro de um intervalo numérico definido.",
+        "gdq_expression": "BETWEEN(column_name, min, max)",
+        "example": { "table": "produtos", "column": "preco", "min": 0, "max": 10000 },
+        "severity": "high",
+        "tags": ["faixa", "numérico", "validação"]
+      },
+      {
+        "rule_id": "GDQ_GREATER_THAN_01",
+        "name": "Valor maior que zero",
+        "description": "Valida se os valores são estritamente maiores que zero.",
+        "gdq_expression": "GREATER_THAN(column_name, 0)",
+        "example": { "table": "transacoes", "column": "valor" },
+        "severity": "high",
+        "tags": ["positivo", "numérico"]
+      },
+      {
+        "rule_id": "GDQ_PERCENTAGE_RANGE_01",
+        "name": "Percentual dentro de limites",
+        "description": "Valida se os valores percentuais estão entre 0 e 100.",
+        "gdq_expression": "BETWEEN(column_name, 0, 100)",
+        "example": { "table": "pesquisas", "column": "satisfacao" },
+        "severity": "medium",
+        "tags": ["faixa", "percentual"]
+      },
+      {
+        "rule_id": "GDQ_ENUM_LIST_01",
+        "name": "Valores dentro de lista permitida",
+        "description": "Valida se os valores pertencem a uma lista pré-definida.",
+        "gdq_expression": "IN(column_name, ['ATIVO','INATIVO','PENDENTE'])",
+        "example": { "table": "clientes", "column": "status" },
+        "severity": "medium",
+        "tags": ["domínio", "lista", "valores esperados"]
+      },
+      {
+        "rule_id": "GDQ_STRING_LENGTH_01",
+        "name": "Comprimento máximo de string",
+        "description": "Valida se os valores de string não excedem um comprimento definido.",
+        "gdq_expression": "LENGTH(column_name) <= max_length",
+        "example": { "table": "usuarios", "column": "nome", "max_length": 100 },
+        "severity": "low",
+        "tags": ["comprimento", "texto", "formato"]
+      }
+    ]
+  }
+}

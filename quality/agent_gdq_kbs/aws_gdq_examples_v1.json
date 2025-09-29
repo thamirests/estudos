@@ -1,0 +1,75 @@
+{
+  "knowledge_base": "aws_gdq_examples_v1",
+  "description": "Exemplos fictícios de schemas e regras GDQ aplicáveis, para testes internos e referência.",
+  "examples": [
+    {
+      "table_name": "customers",
+      "schema": [
+        {"name": "customer_id", "type": "string"},
+        {"name": "name", "type": "string"},
+        {"name": "age", "type": "int"},
+        {"name": "email", "type": "string"},
+        {"name": "created_at", "type": "timestamp"}
+      ],
+      "rules": [
+        "IsComplete \"customer_id\"",
+        "IsUnique \"customer_id\"",
+        "RowCount between 1000 and 10000 # valor estimado, ajuste conforme base real",
+        "PatternMatch \"email\" '^.+@.+\\..+$'",
+        "Minimum \"age\" 18 # valor estimado, ajuste conforme base real"
+      ],
+      "execution_template": {
+        "service": "aws_glue_data_quality",
+        "table": "customers",
+        "ruleset": "dq_customers",
+        "output": "s3://bucket/results/"
+      }
+    },
+    {
+      "table_name": "orders",
+      "schema": [
+        {"name": "order_id", "type": "string"},
+        {"name": "customer_id", "type": "string"},
+        {"name": "order_date", "type": "date"},
+        {"name": "amount", "type": "decimal(10,2)"},
+        {"name": "status", "type": "string"}
+      ],
+      "rules": [
+        "IsComplete \"order_id\"",
+        "IsUnique \"order_id\"",
+        "RowCount > 500 # valor estimado, ajuste conforme base real",
+        "Minimum \"amount\" 0",
+        "AcceptedValues \"status\" in ('pending','shipped','delivered','cancelled')"
+      ],
+      "execution_template": {
+        "service": "aws_glue_data_quality",
+        "table": "orders",
+        "ruleset": "dq_orders",
+        "output": "s3://bucket/results/"
+      }
+    },
+    {
+      "table_name": "products",
+      "schema": [
+        {"name": "product_id", "type": "string"},
+        {"name": "name", "type": "string"},
+        {"name": "category", "type": "string"},
+        {"name": "price", "type": "decimal(10,2)"},
+        {"name": "stock_quantity", "type": "int"}
+      ],
+      "rules": [
+        "IsComplete \"product_id\"",
+        "IsUnique \"product_id\"",
+        "RowCount between 50 and 1000 # valor estimado",
+        "Minimum \"price\" 0",
+        "Minimum \"stock_quantity\" 0"
+      ],
+      "execution_template": {
+        "service": "aws_glue_data_quality",
+        "table": "products",
+        "ruleset": "dq_products",
+        "output": "s3://bucket/results/"
+      }
+    }
+  ]
+}

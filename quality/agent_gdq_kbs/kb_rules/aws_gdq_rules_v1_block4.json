@@ -1,0 +1,56 @@
+{
+  "knowledge_object": {
+    "id": "aws_gdq_rules_v1_block4",
+    "version": "1.0.0",
+    "domain": "data_quality",
+    "source": "aws_glue",
+    "last_updated": "2025-09-28",
+    "rules": [
+      {
+        "rule_id": "GDQ_FOREIGN_KEY_01",
+        "name": "Chave estrangeira válida",
+        "description": "Valida se os valores de uma coluna existem como chave primária em outra tabela.",
+        "gdq_expression": "FOREIGN_KEY(column_name, reference_table, reference_column)",
+        "example": { "table": "pedidos", "column": "cliente_id", "reference_table": "clientes", "reference_column": "id" },
+        "severity": "critical",
+        "tags": ["referencial", "fk", "integridade"]
+      },
+      {
+        "rule_id": "GDQ_DATE_LOGIC_01",
+        "name": "Data inicial antes da final",
+        "description": "Valida se a data de início é sempre anterior à data de fim.",
+        "gdq_expression": "column_start <= column_end",
+        "example": { "table": "contratos", "column_start": "data_inicio", "column_end": "data_fim" },
+        "severity": "high",
+        "tags": ["datas", "consistência", "cronologia"]
+      },
+      {
+        "rule_id": "GDQ_BALANCE_01",
+        "name": "Saldo não negativo",
+        "description": "Valida se o saldo final nunca é negativo.",
+        "gdq_expression": "column_balance >= 0",
+        "example": { "table": "contas", "column": "saldo" },
+        "severity": "critical",
+        "tags": ["financeiro", "saldo", "numérico"]
+      },
+      {
+        "rule_id": "GDQ_COLUMN_DEPENDENCY_01",
+        "name": "Dependência entre colunas",
+        "description": "Se uma coluna tem valor X, outra coluna obrigatoriamente deve ter valor Y.",
+        "gdq_expression": "IF(column_a = 'ATIVO') THEN column_b IS NOT NULL",
+        "example": { "table": "usuarios", "column_a": "status", "column_b": "data_ativacao" },
+        "severity": "medium",
+        "tags": ["dependência", "regra_negócio"]
+      },
+      {
+        "rule_id": "GDQ_DUPLICATE_ROWS_01",
+        "name": "Detecção de linhas duplicadas",
+        "description": "Valida se não existem linhas duplicadas baseadas em uma chave composta.",
+        "gdq_expression": "IS_UNIQUE(CONCAT(column_a, column_b))",
+        "example": { "table": "matriculas", "column_a": "aluno_id", "column_b": "disciplina_id" },
+        "severity": "high",
+        "tags": ["unicidade", "duplicados", "integridade"]
+      }
+    ]
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "knowledge_object": {
+    "id": "aws_gdq_rules_v1_block5",
+    "version": "1.0.0",
+    "domain": "data_quality",
+    "source": "aws_glue",
+    "last_updated": "2025-09-28",
+    "rules": [
+      {
+        "rule_id": "GDQ_COUNTRY_CODE_01",
+        "name": "Código de país ISO válido",
+        "description": "Valida se os valores de uma coluna correspondem a códigos de país ISO 3166-1 alpha-2.",
+        "gdq_expression": "IN(column_name, LIST_OF_ISO_COUNTRIES)",
+        "example": { "table": "enderecos", "column": "pais" },
+        "severity": "medium",
+        "tags": ["geográfico", "iso", "valores esperados"]
+      },
+      {
+        "rule_id": "GDQ_TIME_FORMAT_01",
+        "name": "Formato de hora válido (HH:MM:SS)",
+        "description": "Valida se os valores estão no formato de hora 24h.",
+        "gdq_expression": "MATCHES_REGEX(column_name, '^([01]?[0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]$')",
+        "example": { "table": "pontos", "column": "hora_entrada" },
+        "severity": "low",
+        "tags": ["formato", "hora", "regex"]
+      },
+      {
+        "rule_id": "GDQ_JSON_VALID_01",
+        "name": "Campo JSON válido",
+        "description": "Valida se os valores de uma coluna string contêm JSON válido.",
+        "gdq_expression": "IS_VALID_JSON(column_name)",
+        "example": { "table": "eventos", "column": "payload" },
+        "severity": "medium",
+        "tags": ["json", "estrutura"]
+      },
+      {
+        "rule_id": "GDQ_EMAIL_DOMAIN_01",
+        "name": "Domínio de e-mail corporativo",
+        "description": "Valida se o e-mail pertence ao domínio corporativo configurado.",
+        "gdq_expression": "ENDS_WITH(column_name, '@empresa.com')",
+        "example": { "table": "usuarios", "column": "email" },
+        "severity": "high",
+        "tags": ["formato", "domínio", "email"]
+      },
+      {
+        "rule_id": "GDQ_REGEX_CUSTOM_01",
+        "name": "Regex customizado",
+        "description": "Valida os valores de acordo com uma expressão regular definida pelo usuário.",
+        "gdq_expression": "MATCHES_REGEX(column_name, custom_regex)",
+        "example": { "table": "custom_table", "column": "campo_custom", "custom_regex": "^[A-Z]{3}-[0-9]{4}$" },
+        "severity": "configurable",
+        "tags": ["regex", "customizado", "flexível"]
+      }
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "knowledge_object": {
+    "id": "aws_gdq_rules_types_v1",
+    "version": "1.0.0",
+    "domain": "data_quality",
+    "source": "aws_glue",
+    "last_updated": "2025-09-28",
+    "mapping": {
+      "String": [
+        "NOT_NULL",
+        "UNIQUE",
+        "REGEX_VALIDATION",
+        "STRING_LENGTH",
+        "DOMAIN_VALUES"
+      ],
+      "Numeric": [
+        "NOT_NULL",
+        "RANGE_CHECK",
+        "GREATER_THAN",
+        "LESS_THAN",
+        "MEAN",
+        "SUM"
+      ],
+      "Date": [
+        "NOT_NULL",
+        "DATE_FORMAT",
+        "DATE_RANGE",
+        "CHRONOLOGICAL_ORDER"
+      ],
+      "Boolean": [
+        "NOT_NULL",
+        "DOMAIN_VALUES"
+      ]
+    }
+  }
+}

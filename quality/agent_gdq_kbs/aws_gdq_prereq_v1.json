@@ -1,0 +1,25 @@
+{
+  "knowledge_object": {
+    "id": "aws_gdq_prereq_v1",
+    "version": "1.0.0",
+    "domain": "data_quality",
+    "source": "aws_glue",
+    "last_updated": "2025-09-28",
+    "prerequisites": [
+      "O dataset deve estar catalogado no AWS Glue Data Catalog.",
+      "As colunas precisam ter tipos de dados definidos corretamente (String, Int, Date, Boolean).",
+      "É necessário acesso IAM com permissões para Glue, S3 e CloudWatch (se métricas forem habilitadas).",
+      "Os jobs do Glue precisam estar associados a um Security Configuration se forem criptografar dados.",
+      "As regras DQ são definidas em DQDL (Data Quality Definition Language).",
+      "Algumas métricas como Mean, Sum, StdDev só se aplicam a colunas numéricas.",
+      "Regras de integridade referencial (FOREIGN_KEY) exigem que ambas as tabelas estejam no mesmo Glue Catalog Database.",
+      "Thresholds sugeridos devem ser ajustados para a realidade dos dados (default values são apenas placeholders)."
+    ],
+    "fundamentals": [
+      "O AWS Glue Data Quality gera métricas automaticamente, mas regras explícitas garantem governança.",
+      "As regras podem ser salvas e reutilizadas em Data Quality Rulesets.",
+      "É possível agendar a execução de regras junto a ETL jobs ou Data Quality jobs independentes.",
+      "A saída pode ser integrada com CloudWatch, S3 ou EventBridge para alertas."
+    ]
+  }
+}

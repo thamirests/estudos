@@ -1,0 +1,16 @@
+knowledge_sources:
+  - id: aws_gdq_rules_v1
+    type: file
+    description: Regras GDQ com sintaxe e definições base.
+  - id: aws_gdq_thresholds_v1
+    type: file
+    description: Alturas mínimas (thresholds) de qualidade definidas pela empresa.
+  - id: aws_gdq_types_v1
+    type: file
+    description: Mapeamento de tipos de colunas e regras aplicáveis.
+  - id: aws_gdq_prereq_v1
+    type: file
+    description: Pré-requisitos e fundamentos do Glue Data Quality.
+  - id: aws_gdq_examples_v1
+    type: file
+    description: Exemplos fictícios de schemas, regras e templates para testes.

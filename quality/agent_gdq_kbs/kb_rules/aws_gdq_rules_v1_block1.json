@@ -1,0 +1,56 @@
+{
+  "knowledge_object": {
+    "id": "aws_gdq_rules_v1_block1",
+    "version": "1.0.0",
+    "domain": "data_quality",
+    "source": "aws_glue",
+    "last_updated": "2025-09-28",
+    "rules": [
+      {
+        "rule_id": "GDQ_NOT_NULL_01",
+        "name": "Coluna obrigatória não nula",
+        "description": "Valida se os valores de uma coluna obrigatória não são nulos.",
+        "gdq_expression": "IS_NOT_NULL(column_name)",
+        "example": { "table": "pedidos", "column": "id_pedido" },
+        "severity": "critical",
+        "tags": ["nulos", "consistência"]
+      },
+      {
+        "rule_id": "GDQ_UNIQUENESS_01",
+        "name": "Unicidade de valores",
+        "description": "Garante que os valores de uma coluna definida sejam únicos.",
+        "gdq_expression": "IS_UNIQUE(column_name)",
+        "example": { "table": "clientes", "column": "cpf" },
+        "severity": "high",
+        "tags": ["unicidade", "chave_primaria"]
+      },
+      {
+        "rule_id": "GDQ_ROW_COUNT_01",
+        "name": "Quantidade mínima de registros",
+        "description": "Valida se a tabela contém pelo menos N registros.",
+        "gdq_expression": "ROW_COUNT() >= N",
+        "example": { "table": "transacoes", "min_records": 1000 },
+        "severity": "medium",
+        "tags": ["completude", "volume"]
+      },
+      {
+        "rule_id": "GDQ_DISTINCT_COUNT_01",
+        "name": "Diversidade de valores",
+        "description": "Valida se uma coluna tem pelo menos X valores distintos.",
+        "gdq_expression": "DISTINCT_COUNT(column_name) >= X",
+        "example": { "table": "produtos", "column": "categoria", "min_distinct": 5 },
+        "severity": "medium",
+        "tags": ["diversidade", "estatística"]
+      },
+      {
+        "rule_id": "GDQ_NULL_PERCENTAGE_01",
+        "name": "Percentual máximo de nulos",
+        "description": "Valida se o percentual de valores nulos não excede um limite.",
+        "gdq_expression": "NULL_PERCENTAGE(column_name) <= X",
+        "example": { "table": "usuarios", "column": "telefone", "max_null_pct": 20 },
+        "severity": "high",
+        "tags": ["nulos", "qualidade"]
+      }
+    ]
+  }
+}

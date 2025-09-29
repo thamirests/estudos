@@ -1,0 +1,34 @@
+{
+  "knowledge_manifest": {
+    "id": "aws_gdq_kb_manifest",
+    "version": "1.0.0",
+    "domain": "data_quality",
+    "last_updated": "2025-09-28",
+    "knowledge_objects": [
+      {
+        "id": "aws_gdq_rules_v1",
+        "description": "Conjunto de regras de Data Quality para AWS Glue (nulos, unicidade, formato, ranges, integridade, avançadas).",
+        "version": "1.0.0",
+        "source": "json_blocks_1_to_5"
+      },
+      {
+        "id": "aws_gdq_thresholds_v1",
+        "description": "KB de thresholds mínimos definidos pela empresa (altura mínima).",
+        "version": "1.0.0",
+        "source": "internal_policy"
+      },
+      {
+        "id": "aws_gdq_rules_types_v1",
+        "description": "Mapeamento de tipos de colunas (String, Numeric, Date, Boolean) para possíveis regras de DQ aplicáveis.",
+        "version": "1.0.0",
+        "source": "derived_mapping"
+      },
+      {
+        "id": "aws_gdq_prereq_v1",
+        "description": "Pré-requisitos e fundamentos do AWS Glue Data Quality (permissões, catálogo, regras DQDL, integrações).",
+        "version": "1.0.0",
+        "source": "aws_glue_docs"
+      }
+    ]
+  }
+}
