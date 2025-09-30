@@ -1,0 +1,40 @@
+{
+  "knowledge_objects": [
+    {
+      "id": "quality_rule_001",
+      "title": "Regra 1 - Nomes de colunas",
+      "content": "Os nomes das colunas devem ser descritivos, consistentes e em inglês. Evite abreviações que dificultem a compreensão.",
+      "examples": [
+        {
+          "bad_example": "col1, nm_usr",
+          "good_example": "user_name, created_at"
+        }
+      ],
+      "tags": ["nomenclatura", "colunas", "boas-praticas"]
+    },
+    {
+      "id": "quality_rule_002",
+      "title": "Regra 2 - Nomes de tabelas",
+      "content": "As tabelas devem ser nomeadas de forma padronizada, refletindo o domínio de negócio. Não utilize prefixos ou sufixos irrelevantes.",
+      "examples": [
+        {
+          "bad_example": "tmp_sales_2024",
+          "good_example": "sales_order"
+        }
+      ],
+      "tags": ["nomenclatura", "tabelas", "padronizacao"]
+    },
+    {
+      "id": "quality_rule_003",
+      "title": "Regra 3 - Tipos de dados",
+      "content": "Os tipos de dados devem ser escolhidos de acordo com o uso previsto, garantindo eficiência de armazenamento e processamento.",
+      "examples": [
+        {
+          "bad_example": "usar VARCHAR(255) para todos os campos",
+          "good_example": "usar INT para contadores, DATE para datas e DECIMAL para valores monetários"
+        }
+      ],
+      "tags": ["tipos-de-dados", "armazenamento", "eficiencia"]
+    }
+  ]
+}
