@@ -1,0 +1,32 @@
+Com base no cenário de construção de histórias no modelo ágil e na arquitetura Data Mesh, e visando atender aos requisitos de **Unicidade**, **Temporalidade** e **Particionamento**, os critérios a seguir são detalhados de forma objetiva, com sugestões de refinamento das perguntas, para guiar engenheiros de dados em diferentes níveis de experiência.
+
+***
+
+### Definição da História (Produto de Dados)
+
+| Pergunta Original/Refinada | Detalhamento e Requisitos Chave (Unicidade, Temporalidade, Particionamento) | Fontes |
+| :--- | :--- | :--- |
+| **O que é o objeto de dados e qual o tema dessa base tabela?** *(Refinada para: Qual é a entidade central e o domínio de negócio?)* | **Entidade Central e Granularidade (Grão):** O objeto de dados deve ser claramente definido em termos de um domínio de negócio (por exemplo, Vendas, Clientes, Estoque) [1, 2]. É fundamental identificar a **granularidade** (resolução) dos dados, que é tipicamente o nível mais baixo de detalhe, como o ID de um evento ou transação [3, 4]. Trabalhar de trás para frente, começando pelo caso de uso e pelo usuário final, é crucial para definir o escopo e o valor do produto de dados [5, 6]. | [1-6] |
+| **Qual a temporalidade?** *(Refinada para: Qual é a frequência de atualização (Freshness) e como o tempo é rastreado (PIT)?)* | **Temporalidade e Pontualidade (Timeliness):** | |
+| | 1. **Frequência e Latência:** Determinar se a ingestão será em **lote**, **micro-lote** ou **tempo real (streaming)** [7, 8]. A frequência de ingestão define o limite para a rapidez com que os dados estarão disponíveis para consumo a jusante [9]. A pontualidade é uma dimensão crítica da qualidade dos dados [10, 11]. | [7-11] |
+| | 2. **Tipos de Tempo:** Registrar o *tempo do evento* (quando o evento foi gerado na fonte), o *tempo de ingestão* e o *tempo de processamento* para rastrear com precisão o movimento dos dados e lidar com eventos atrasados (late arrivals) [12-14]. | [12-14] |
+| | 3. **Visão Histórica (PIT):** Definir se a base de dados reterá todas as versões históricas dos dados (Point-in-Time - PIT) ou apenas a versão mais recente (Non-PIT), que é sobrescrita em caso de atualização [15]. | [15] |
+| **Qual modelagem é melhor para o produtor e o consumidor dessa base?** *(Refinada para: Qual o modelo de dados (físico/lógico) necessário para atender ao domínio e aos consumidores (BI/ML)?)* | **Modelagem e Lógica de Negócios:** A modelagem de dados transforma a lógica de negócios em elementos reutilizáveis e estruturados [16, 17]. | |
+| | 1. **Produtor (OLTP):** Geralmente, busca alta **normalização** (como 3NF) para evitar redundância e garantir a integridade referencial [18-20]. | [18-20] |
+| | 2. **Consumidor (OLAP):** Modelos desnormalizados são preferidos para otimizar o desempenho de consultas analíticas e reduzir *joins* [21, 22]. Exemplos incluem Esquema Estrela (Fatos e Dimensões) [23, 24] ou Tabelas Largas (Wide Tables) [25]. | [21-25] |
+| | 3. **Flexibilidade (Data Vault):** O Data Vault 2.0 (Hubs, Links e Satélites) é uma metodologia que separa as chaves de negócio (Hubs) dos atributos (Satélites), oferecendo maior **agilidade** para a evolução do modelo de negócios [26-28]. | [26-28] |
+| **Essa base precisa de um dicionário para ser consumida?** *(Refinada para: Quais metadados (definições, lógica, linhagem) são necessários para garantir a descoberta e o entendimento?)* | **Metadados e Governança:** Sim, o dado sem documentação (metadados) tem pouco valor [29, 30]. O dicionário de dados faz parte do **Catálogo de Dados** [31]. | |
+| | 1. **Metadados de Negócio:** Incluem definições de dados (o que significa "cliente"?) e regras/lógica de dados. É crucial para fornecer contexto aos engenheiros [32-34]. | [32-34] |
+| | 2. **Metadados Técnicos:** Descrevem o esquema, a linhagem de dados (quais sistemas a montante afetaram os dados) e os mapeamentos de campo, essenciais para criar e monitorar pipelines [35, 36]. | [35, 36] |
+| | 3. **Descoberta:** O catálogo de dados garante que os usuários finais tenham acesso rápido e confiável e entendam a origem e o significado dos dados [37]. | [37] |
+| **Qual a chave primária? (Unicidade)** | **Unicidade e Chave Primária:** A chave primária (seja composta por uma ou mais colunas) **garante a unicidade** de cada registro na tabela [20, 38, 39]. A unicidade é uma restrição (constraint) que ajuda a manter a consistência dos dados [20]. A chave deve ser escolhida no nível de granularidade definido (por exemplo, ID do Pedido + ID do Item de Linha) [3, 19]. | [3, 18-20, 38, 39] |
+| **Como vai ser o particionamento dessa base? (Particionamento)** | **Particionamento e Agrupamento (Clustering):** | |
+| | 1. **Particionamento:** Divide o conjunto de dados em subconjuntos gerenciáveis (subtabelas) com base em um campo, tipicamente a **data/hora**, para otimizar o desempenho da consulta (*pruning* ou remoção de dados) [40, 41]. | [40, 41] |
+| | 2. **Distribuição:** A chave de partição deve garantir que os dados sejam distribuídos uniformemente entre as partições para **evitar hotspots** (um número desproporcional de mensagens/registros em uma partição) e sobrecarga [42]. | [42] |
+| | 3. **Clustering:** Para grandes conjuntos de dados, o *clustering* permite uma organização mais refinada dos dados dentro das partições por um ou mais campos, melhorando ainda mais o desempenho de filtros e junções [43]. | [43] |
+| **Quais regras de qualidade (Glue Data Quality) são aplicáveis a essa base?** *(Refinada para: Quais dimensões de qualidade de dados (Freshness, Distribution, Schema) são garantidas?)* | **Qualidade dos Dados (Data Quality):** A qualidade dos dados é a otimização em direção a um estado desejado, garantindo que os dados estejam em conformidade com as expectativas do negócio (exatidão, integridade e pontualidade) [11, 44]. | [11, 44] |
+| | **Regras Fundamentais (Glue Data Quality):** | |
+| | - **Freshness (Atualidade):** Exemplo: "Os dados não serão mais antigos do que X horas/dias" [10, 45]. | [10, 45] |
+| | - **Distribution/Integrity (Integridade/Consistência):** Exemplo: "A Coluna X nunca será nula" e "A Coluna Y sempre será única" (relacionado à chave primária/unicidade) [20, 38, 45]. | [20, 38, 45] |
+| | - **Volume:** Exemplo: "A Tabela X nunca diminuirá de tamanho" [45]. | [45] |
+| | - **Schema (Esquema):** Exemplo: "Nenhum campo será excluído nesta tabela" [45]. É crucial monitorar a evolução do esquema e comunicar as alterações às partes interessadas a jusante [46, 47]. | [45-47] |
